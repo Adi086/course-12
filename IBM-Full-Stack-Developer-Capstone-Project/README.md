@@ -1,4 +1,7 @@
-# Car Dealership Application - Full Stack Capstone Project
+# fullstack_developer_capstone
+
+**Repository:** fullstack_developer_capstone  
+**Project name:** Car Dealership Application - Full Stack Capstone Project
 
 ![Python](https://img.shields.io/badge/python-v3.12-blue.svg)
 ![Django](https://img.shields.io/badge/django-v3.2.5-green.svg)
