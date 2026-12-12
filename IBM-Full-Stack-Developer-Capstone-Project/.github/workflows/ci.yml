@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-python:
+    name: Lint Python
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install flake8
+        run: pip install flake8
+      - name: Run flake8
+        run: flake8 server/djangoapp server/djangoproj --count --select=E9,F63,F7,F82 --show-source --statistics
+
+  lint-js:
+    name: Lint JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install JSHint
+        run: npm install -g jshint
+      - name: Run JSHint on Node service
+        run: jshint server/database/*.js
+
+  django-check:
+    name: Django checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r server/requirements.txt
+      - name: Run Django system check
+        run: cd server && python manage.py check
+      - name: Run migrations
+        run: cd server && python manage.py makemigrations djangoapp && python manage.py migrate

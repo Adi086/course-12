@@ -1,0 +1,22 @@
+services:
+  mongo_db:
+    image: mongo:6
+    restart: always
+    volumes:
+      - mongo_data:/data/db
+  api:
+    build: ./server/database
+    ports: ["3030:3030"]
+    depends_on: [mongo_db]
+  sentiment:
+    build: ./server/djangoapp/microservices
+    ports: ["5050:5000"]
+  django:
+    build: ./server
+    ports: ["8000:8000"]
+    environment:
+      backend_url: http://api:3030
+      sentiment_analyzer_url: http://sentiment:5000/
+    depends_on: [api, sentiment]
+volumes:
+  mongo_data: {}
